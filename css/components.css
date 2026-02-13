@@ -1,0 +1,187 @@
+﻿.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(14px);
+  background: linear-gradient(180deg, rgba(2, 10, 19, 0.88), rgba(4, 16, 28, 0.78));
+  border-bottom: 1px solid rgba(168, 244, 255, 0.2);
+}
+
+.nav-wrap {
+  min-height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  font-size: 1.02rem;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--cyan), #5d7dff);
+  box-shadow: 0 0 28px rgba(77, 232, 255, 0.6);
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-links a {
+  color: var(--text-soft);
+  font-weight: 600;
+  font-size: 1.02rem;
+  transition: color 0.25s, text-shadow 0.25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--cyan);
+  text-shadow: 0 0 16px rgba(77, 232, 255, 0.65);
+}
+
+.menu-toggle {
+  display: none;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(151, 233, 255, 0.35);
+  border-radius: 12px;
+  background: rgba(7, 27, 45, 0.9);
+  padding: 10px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menu-toggle span {
+  width: 22px;
+  height: 2px;
+  background: #d5eeff;
+  border-radius: 99px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.menu-toggle.is-open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.is-open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.btn,
+.btn-outline {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 14px;
+  font-weight: 700;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.btn {
+  background: linear-gradient(110deg, #66f1ff 0%, #4f7bff 45%, #86ffd7 100%);
+  background-size: 190% 190%;
+  color: #03101b;
+  box-shadow: 0 14px 30px rgba(53, 160, 255, 0.4);
+  animation: shineShift 6.5s linear infinite;
+}
+
+.btn-outline {
+  border: 1px solid rgba(173, 255, 73, 0.65);
+  color: #b8ff5a;
+  background: rgba(163, 255, 70, 0.06);
+}
+
+.btn:hover,
+.btn-outline:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 16px 32px rgba(12, 34, 58, 0.55);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 34px;
+}
+
+.card {
+  background: linear-gradient(145deg, rgba(9, 31, 52, 0.92), rgba(6, 22, 38, 0.8));
+  border: 1px solid rgba(150, 236, 255, 0.24);
+  border-radius: var(--radius-md);
+  padding: 26px;
+  box-shadow: var(--shadow-main);
+  backdrop-filter: blur(8px);
+  animation: riseIn 0.9s ease forwards;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(166, 255, 47, 0.5);
+  box-shadow: 0 24px 45px rgba(3, 18, 31, 0.68);
+}
+
+.card h3 {
+  font-family: "Chakra Petch", sans-serif;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.pill {
+  display: inline-flex;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #cfe4f8;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.footer {
+  border-top: 1px solid rgba(172, 231, 255, 0.18);
+  padding: 34px 0;
+  color: var(--text-soft);
+}
+
+.card-grid .card:nth-child(2),
+.team-grid .card:nth-child(2),
+.project-grid .card:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.card-grid .card:nth-child(3),
+.team-grid .card:nth-child(3),
+.project-grid .card:nth-child(3) {
+  animation-delay: 0.22s;
+}
+
+@keyframes shineShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
